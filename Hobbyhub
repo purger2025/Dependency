@@ -1,0 +1,58 @@
+{
+  "name": "hobbyhub-cam",
+  "version": "1.0.0",
+  "description": "Aetherium Core - HobbyHub Purgery",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "4.18.2"
+  }
+}
+const express = require('express');
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.use(express.json());
+
+// --- CORE LOGIC (The "HobbyHub" Matrix) ---
+// This is a "facade" (a placeholder) until we build the real database 
+// in the "Silent Gaming PC Fortress."
+const HOBBY_DATA = {
+  "woodworking": { "projects": 5, "members": 120 },
+  "football_audit": { "projects": 2, "members": 20 }
+};
+
+// --- API Endpoints (The "Glitch" Audit) ---
+
+// 1. Get all "Hobby" communities
+app.get('/api/hobbies', (req, res) => {
+  res.status(200).send(HOBBY_DATA);
+});
+
+// 2. Get a specific "Hobby" (The "Audit")
+app.get('/api/hobbies/:hobbyName', (req, res) => {
+  const hobby = req.params.hobbyName;
+  if (HOBBY_DATA[hobby]) {
+    res.status(200).send(HOBBY_DATA[hobby]);
+  } else {
+    res.status(404).send({ "error": "Facade not found. Audit failed." });
+  }
+});
+
+// 3. The "Health Check" (For Railway)
+app.get('/', (req, res) => {
+  res.send('Aetherium Core [HobbyHub] is online. Awaiting Creator.');
+});
+
+app.listen(port, () => {
+  console.log(`HobbyHub (Purgery Protocol) running on port ${port}`);
+});
+FROM node:18-alpine
+WORKDIR /usr/src/app
+COPY package.json .
+RUN npm install
+COPY index.js .
+EXPOSE 3000
+CMD [ "npm", "start" ]
